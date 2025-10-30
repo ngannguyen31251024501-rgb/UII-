@@ -1,0 +1,22 @@
+{
+  "name": "uii-thinkspace",
+  "version": "1.0.0",
+  "description": "UII ThinkSpace - Modern Educational Platform with Tech News",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy:netlify": "netlify deploy --prod",
+    "test:api": "node api/test-news-system.js"
+  },
+  "dependencies": {
+    "rss-parser": "^3.13.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.0.0",
+    "vite": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,30 @@
+name: Update Tech News Hourly
+
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+jobs:
+  update-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Update Tech News Database
+        run: |
+          echo "🔄 Updating tech news..."
+          RESPONSE=$(curl -s -w "\n%{http_code}" https://${{ secrets.NETLIFY_SITE_URL }}/api/update-news)
+          HTTP_CODE=$(echo "$RESPONSE" | tail -n1)
+          BODY=$(echo "$RESPONSE" | head -n-1)
+          echo "📊 Response Code: $HTTP_CODE"
+          echo "📝 Response Body: $BODY"
+          if [ "$HTTP_CODE" -eq 200 ]; then
+            echo "✅ News updated successfully!"
+          else
+            echo "❌ Failed to update news"
+            exit 1
+          fi
+      - name: Notify on failure
+        if: failure()
+        run: |
+          echo "⚠️ News update failed!"
+          echo "Please check your Netlify site and API functions."

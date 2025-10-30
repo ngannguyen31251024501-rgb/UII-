@@ -1,0 +1,61 @@
+# =============================================================================
+# Netlify Configuration for UII ThinkSpace
+# =============================================================================
+
+[build]
+  # Build command for Vite
+  command = "npm run build"
+  
+  # Output directory
+  publish = "dist"
+  
+  # Functions directory
+  functions = "api"
+
+# =============================================================================
+# Redirect Rules - SPA Support
+# =============================================================================
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# =============================================================================
+# Headers for CORS
+# =============================================================================
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Access-Control-Allow-Methods = "GET, POST, OPTIONS"
+    Access-Control-Allow-Headers = "Content-Type"
+
+# =============================================================================
+# Environment Variables (Set in Netlify Dashboard)
+# =============================================================================
+# NEWS_API_KEY = "8c16d42ab4534f47b5c6dbdd7cb5bc13"
+
+# =============================================================================
+# Netlify Functions Configuration
+# =============================================================================
+[functions]
+  # Directory where functions are located
+  directory = "api"
+  
+  # Node version
+  node_bundler = "esbuild"
+
+# =============================================================================
+# Scheduled Functions - Hourly News Updates
+# NOTE: Netlify Scheduled Functions require Pro plan or higher
+# For free tier, you can use external services like:
+# - GitHub Actions
+# - Zapier
+# - IFTTT
+# - Cron-job.org (free)
+# =============================================================================
+
+# Uncomment if you have Netlify Pro/Business plan:
+# [[scheduled_functions]]
+#   path = "/api/update-news"
+#   schedule = "0 * * * *"  # Every hour at minute 0
